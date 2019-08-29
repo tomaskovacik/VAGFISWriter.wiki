@@ -1,0 +1,2 @@
+Output buffer as array 32bytes or more
+If byte in arr
