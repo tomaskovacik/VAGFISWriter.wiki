@@ -42,11 +42,13 @@ initMiddleScreen     (middle screen init, red text on black)
 # Writing text
 
 ## void sendMsg(char msg[])
+## void sendString(String line1="", String line2="", bool center=true); 
 
 send message to upper part of screen while not in graphic mode, so while in "radio mode"
 
 Parameters:
  * msg[] - array of chars, max size 16bytes
+ * line1 or line2 - string to be displayed
 
 ## void sendMsgFS(uint8_t X,uint8_t Y,uint8_t font,uint8_t size,char msg[])
 
@@ -56,25 +58,27 @@ Send text message in graphic mode, parameters are:
  * size - size of array msg
  * msg - array of chars, any lenght
 
-void sendStringFS(int x, int y, String line) - send strings while in graphics mode
+## void sendStringFS(int x, int y, String line) - send strings while in graphics mode
 
-void sendRawData(uint8_t data[]);
-    void sendKeepAliveMsg();
-    void displayOff();
-    void displayBlank();
+## void sendRawData(uint8_t data[]); //fuction used internaly, 
+## void sendKeepAliveMsg();  - send simple byte of data, so cluster stays in graphic mode and continue to show last picture/text displayed
+## void displayOff(); - turn radio display off
+## void displayBlank(); - clear displayed text on radio part of display (2upper lines)
 
-Draw graphics from array (split array to max 32byte packets)
+## Display graphic
+-  from array (split array to max 32byte packets)
     void GraphicFromArray(uint8_t x,uint8_t y, uint8_t sizex,uint8_t sizey,char data[],uint8_t mode);
-using pointer to data array
+-  using pointer to data array
     void GraphicFromArray(uint8_t x,uint8_t y, uint8_t sizex,uint8_t sizey,const char * const data,uint8_t mode);
-pointer in PROGMEM
+-  pointer in PROGMEM
     void GraphicFromArray_P(uint8_t x,uint8_t y, uint8_t sizex,uint8_t sizey,const char * const data,uint8_t mode);
 
-Send packet to cluster
+## Send graphic packet to cluster
+- from array
     void GraphicOut(uint8_t x,uint8_t y, uint16_t size, char data[],uint8_t mode);
-using pointer to array
+- using pointer to array
     void GraphicOut(uint8_t x,uint8_t y, uint16_t size, const char * const data,uint8_t mode);
-using pointer in PROGMEM
+- using pointer in PROGMEM
     void GraphicOut_P(uint8_t x,uint8_t y, uint16_t size, const char * const data,uint8_t mode);
 
 x,y start coordinates
@@ -92,3 +96,6 @@ bit 0 -
 bit 1 -
 
 1 = output as standard
+
+---------------------
+bool sendRadioMsg(char msg[16]) send radio data, no navigation mode, simple radio mode
