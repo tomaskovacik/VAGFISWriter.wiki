@@ -12,7 +12,7 @@ VAGFISWriter(uint8_t clkPin, uint8_t dataPin, uint8_t enaPin) //Constructor, par
 
 This just do initialize of pins clk,data and enable, set enable line low and input clk/data output with pullup
 
-## void reset(uint8_t mode)
+## void reset(uint8_t mode) //default mode is 0x82 => red on black
 
 Call this to disable graphic mode
 
@@ -33,6 +33,11 @@ Enter graphic mode(navi mode?) parameters are:
  * from test, only fullscreen or halfscreen (middle one) can be initialized, based on this I made this two:
      * initMiddleScreen(uint8_t mode)
      * initFullScreen(uint8_t mode)
+
+aliases:
+initFullScreen       (the whole screen init, red on black)
+initFullScreenFilled (the whole screen init, black text on red, whole screen is filled with red)
+initMiddleScreen     (middle screen init, red text on black)
 
 # Writing text
 
@@ -57,5 +62,33 @@ void sendRawData(uint8_t data[]);
     void sendKeepAliveMsg();
     void displayOff();
     void displayBlank();
-    void GraphicFromArray(uint8_t x,uint8_t y, uint8_t sizex,uint8_t sizey,uint8_t data[],uint8_t mode);
-void GraphicOut(uint8_t x,uint8_t y, uint16_t size, uint8_t data[],uint8_t mode,uint8_t offset);
+
+Draw graphics from array (split array to max 32byte packets)
+    void GraphicFromArray(uint8_t x,uint8_t y, uint8_t sizex,uint8_t sizey,char data[],uint8_t mode);
+using pointer to data array
+    void GraphicFromArray(uint8_t x,uint8_t y, uint8_t sizex,uint8_t sizey,const char * const data,uint8_t mode);
+pointer in PROGMEM
+    void GraphicFromArray_P(uint8_t x,uint8_t y, uint8_t sizex,uint8_t sizey,const char * const data,uint8_t mode);
+
+Send packet to cluster
+    void GraphicOut(uint8_t x,uint8_t y, uint16_t size, char data[],uint8_t mode);
+using pointer to array
+    void GraphicOut(uint8_t x,uint8_t y, uint16_t size, const char * const data,uint8_t mode);
+using pointer in PROGMEM
+    void GraphicOut_P(uint8_t x,uint8_t y, uint16_t size, const char * const data,uint8_t mode);
+
+x,y start coordinates
+
+sizex,sizey dimentions
+
+data  array with data
+
+mode - how display data:
+
+bit 0 -
+
+1 = output as XOR with output area
+
+bit 1 -
+
+1 = output as standard
