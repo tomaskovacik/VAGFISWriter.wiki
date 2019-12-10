@@ -66,12 +66,38 @@ Send text message in graphic mode, parameters are:
 ## void displayBlank(); - clear displayed text on radio part of display (2upper lines)
 
 ## Display graphic
--  from array (split array to max 32byte packets)
+-  from the array (splitting the array to max 32byte packets, rest in 8bit packets)
     void GraphicFromArray(uint8_t x,uint8_t y, uint8_t sizex,uint8_t sizey,char data[],uint8_t mode);
 -  using pointer to data array
     void GraphicFromArray(uint8_t x,uint8_t y, uint8_t sizex,uint8_t sizey,const char * const data,uint8_t mode);
 -  pointer in PROGMEM
     void GraphicFromArray_P(uint8_t x,uint8_t y, uint8_t sizex,uint8_t sizey,const char * const data,uint8_t mode);
+
+mode:
+
+0x00 -> currently displayed picture on the cluster & array data (the bitwise AND)
+
+cluster: 0011
+data:    0101
+result:  0001
+
+0x01 -> currently displayed picture on the cluster ^ array data (the bitwise XOR)
+
+cluster: 0011
+data:    0101
+result:  0110
+
+0x02 -> currently displayed picture is simply overwritten with the data we send 
+
+cluster: 0011
+data:    0101
+result:  0101
+
+0x03 -> currently displayed picture on the cluster is bit-wise OR-ed with the data we send.
+
+cluster: 0011
+data:    0101
+result:  0111
 
 ## Send graphic packet to cluster
 - from array
