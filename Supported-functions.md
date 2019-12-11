@@ -78,25 +78,33 @@ mode:
 0x00 -> currently displayed picture on the cluster & array data (the bitwise AND)
 
 cluster: 0011
+
 data:    0101
+
 result:  0001
 
 0x01 -> currently displayed picture on the cluster ^ array data (the bitwise XOR)
 
 cluster: 0011
+
 data:    0101
+
 result:  0110
 
 0x02 -> currently displayed picture is simply overwritten with the data we send 
 
 cluster: 0011
+
 data:    0101
+
 result:  0101
 
 0x03 -> currently displayed picture on the cluster is bit-wise OR-ed with the data we send.
 
 cluster: 0011
+
 data:    0101
+
 result:  0111
 
 ## Send graphic packet to cluster
