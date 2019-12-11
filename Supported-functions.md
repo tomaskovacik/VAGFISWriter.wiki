@@ -1,42 +1,46 @@
 # Constructor
 
-VAGFISWriter(uint8_t clkPin, uint8_t dataPin, uint8_t enaPin) //Constructor, parameters: 1st: clock pin, 2nd: data pin, 3st: enable pin
+## VAGFISWriter(uint8_t clkPin, uint8_t dataPin, uint8_t enaPin) 
+ - parameters:
+          clock pin
+          data pin
+          enable pin - for radio mode this pin must have hardware interrupt (INTx)
 
 # Destructor
-~VAGFISWriter()
+## ~VAGFISWriter() 
 
 
-# Functions to initialize screen
+# Functions to initialise cluster screen
 
 ## void begin()
 
-This just do initialize of pins clk,data and enable, set enable line low and input clk/data output with pullup
+Simle function which set mode for clock, data and enable pins, and set their init state.
 
-## void reset(uint8_t mode) //default mode is 0x82 => red on black
+## void reset()
+- call this to function to disable graphic mode and return cluster to default (onboard computer) mode. After reset only data accepted by the cluster is text send by sendMsg function. This mode is used primerily by radio to display station name and other information.
 
-Call this to disable graphic mode
+## void initScreen(uint8_t X, uint8_t Y, uint8_t X1, uint8_t Y1, uint8_t mode)
 
-## void initScreen(uint8_t mode,uint8_t X,uint8_t Y,uint8_t X1,uint8_t Y1)
+Enter graphic mode, parameters are: 
 
-Enter graphic mode(navi mode?) parameters are: 
+ * mode - define mode for initialisation of the screen
 
- * mode - mode of initializing of screen
+          0x80,0x81 - Initializing the screen without cleaning (red on black)
 
-          0x80,0x81 - Initializing the screen without cleaning
+          0x82 - screen initialisation with cleaning, positive mode (red on black)
 
-          0x82 - screen initialization with cleaning, positive screen
-
-          0x83 - screen initialization with cleaning, negative screen
+          0x83 - screen initialisation with cleaning, negative mode (black on red)
 
  * X,Y - start coordinates
  * X1,Y1 - end coordinates 
- * from test, only fullscreen or halfscreen (middle one) can be initialized, based on this I made this two:
+ * from test, only fullscreen or halfscreen (middle one) can be initialized, based on this I made this two fuctions:
+
      * initMiddleScreen(uint8_t mode)
      * initFullScreen(uint8_t mode)
+     * initFullScreenFilled()
 
-aliases:
-initFullScreen       (the whole screen init, red on black)
-initFullScreenFilled (the whole screen init, black text on red, whole screen is filled with red)
+initFullScreen/initMiddleScreen  without specifying mode will init the half/entire screen, red on black.
+initFullScreenFilled (init the entire screen, black text on red, entire screen is filled with red)
 initMiddleScreen     (middle screen init, red text on black)
 
 # Writing text
