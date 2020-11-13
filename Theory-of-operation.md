@@ -41,4 +41,4 @@ There is one more option for data transfer in which the master raises the Enable
 It is necessary to pause between bytes of approximately 80-100us. And also to pause at least 4-5ms between packets, especially if packets go on continuously.
 Unfortunately, in this mode, it is not possible to control the transmitted data. A slave may simply not accept the package, and the master will not know about it.
 
-Even more in <a href="https://github.com/tomaskovacik/VAGFISWriter/blob/master/src/VAGFISWriter.cpp">this source code</a>.
+Even more in [this source code](https://github.com/tomaskovacik/VAGFISWriter/blob/master/src/VAGFISWriter.cpp).
