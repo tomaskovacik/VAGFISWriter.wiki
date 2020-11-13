@@ -1,4 +1,5 @@
 Welcome to the VAGFISWriter wiki!
 
 [Supported function](https://github.com/tomaskovacik/VAGFISWriter/wiki/Supported-functions)
-[theory of operation](https://github.com/tomaskovacik/VAGFISWriter/wiki/Theory-of-operation)
+
+[Theory of operation](https://github.com/tomaskovacik/VAGFISWriter/wiki/Theory-of-operation)
